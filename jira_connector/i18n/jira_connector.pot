@@ -1,0 +1,703 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* jira_connector
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-14 11:14+0000\n"
+"PO-Revision-Date: 2026-12-14 11:14+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: jira_connector
+#: model_terms:ir.ui.view,arch_db:jira_connector.project_task_view_kanban_inherit_jira
+msgid "<i class=\"fa fa-ticket me-1\" title=\"Jira issue\"/>"
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.constraint,message:jira_connector.constraint_jira_connector_config_project_key_company_uniq
+msgid "A Jira project can only be connected once per company."
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,field_description:jira_connector.field_jira_connector_config__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,field_description:jira_connector.field_jira_connector_config__active
+msgid "Active"
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,field_description:jira_connector.field_jira_connector_config__archive_on_delete
+msgid "Archive Deleted Issues"
+msgstr ""
+
+#. module: jira_connector
+#: model_terms:ir.ui.view,arch_db:jira_connector.jira_connector_config_view_form
+#: model_terms:ir.ui.view,arch_db:jira_connector.jira_connector_config_view_search
+msgid "Archived"
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,field_description:jira_connector.field_jira_connector_config__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,help:jira_connector.field_jira_connector_config__sync_user_id
+msgid ""
+"Changes made by the connector are recorded in the chatter under this user."
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,field_description:jira_connector.field_jira_connector_config__company_id
+msgid "Company"
+msgstr ""
+
+#. module: jira_connector
+#: model_terms:ir.actions.act_window,help:jira_connector.action_jira_connector_config
+msgid "Connect a Jira project"
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,field_description:jira_connector.field_jira_stage_mapping__config_id
+#: model:ir.model.fields,field_description:jira_connector.field_jira_webhook_log__config_id
+msgid "Connector"
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.ui.menu,name:jira_connector.menu_jira_connector_config
+msgid "Connectors"
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,field_description:jira_connector.field_jira_connector_config__create_missing_customers
+msgid "Create Missing Customers"
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,help:jira_connector.field_jira_connector_config__create_missing_customers
+msgid ""
+"Create a company contact when no Odoo contact matches the Jira customer."
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,field_description:jira_connector.field_jira_connector_config__create_uid
+#: model:ir.model.fields,field_description:jira_connector.field_jira_stage_mapping__create_uid
+#: model:ir.model.fields,field_description:jira_connector.field_jira_webhook_log__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,field_description:jira_connector.field_jira_connector_config__create_date
+#: model:ir.model.fields,field_description:jira_connector.field_jira_stage_mapping__create_date
+#: model:ir.model.fields,field_description:jira_connector.field_jira_webhook_log__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,field_description:jira_connector.field_jira_connector_config__customer_field
+msgid "Customer Field"
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,field_description:jira_connector.field_jira_connector_config__display_name
+#: model:ir.model.fields,field_description:jira_connector.field_jira_stage_mapping__display_name
+#: model:ir.model.fields,field_description:jira_connector.field_jira_webhook_log__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.constraint,message:jira_connector.constraint_jira_stage_mapping_status_config_uniq
+msgid "Each Jira status can only be mapped once per connector."
+msgstr ""
+
+#. module: jira_connector
+#: model_terms:ir.actions.act_window,help:jira_connector.action_jira_webhook_log
+msgid "Each call from Jira is recorded here with its payload and result."
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields.selection,name:jira_connector.selection__jira_webhook_log__state__error
+msgid "Error"
+msgstr ""
+
+#. module: jira_connector
+#: model_terms:ir.ui.view,arch_db:jira_connector.jira_webhook_log_view_search
+msgid "Errors"
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,field_description:jira_connector.field_jira_webhook_log__event
+#: model_terms:ir.ui.view,arch_db:jira_connector.jira_webhook_log_view_search
+msgid "Event"
+msgstr ""
+
+#. module: jira_connector
+#. odoo-python
+#: code:addons/jira_connector/models/jira_connector_config.py:0
+#, python-format
+msgid "Event %s is not handled."
+msgstr ""
+
+#. module: jira_connector
+#: model_terms:ir.ui.view,arch_db:jira_connector.jira_connector_config_view_form
+msgid ""
+"Every call is recorded in <b>Webhook Logs</b>: open them if a task does not "
+"appear."
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,field_description:jira_connector.field_jira_connector_config__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,field_description:jira_connector.field_jira_connector_config__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: jira_connector
+#: model_terms:ir.ui.view,arch_db:jira_connector.project_task_view_search_inherit_jira
+msgid "From Jira"
+msgstr ""
+
+#. module: jira_connector
+#: model_terms:ir.ui.view,arch_db:jira_connector.jira_webhook_log_view_search
+msgid "Group By"
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,field_description:jira_connector.field_jira_connector_config__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,field_description:jira_connector.field_jira_connector_config__id
+#: model:ir.model.fields,field_description:jira_connector.field_jira_stage_mapping__id
+#: model:ir.model.fields,field_description:jira_connector.field_jira_webhook_log__id
+msgid "ID"
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,help:jira_connector.field_jira_connector_config__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,help:jira_connector.field_jira_connector_config__message_has_error
+#: model:ir.model.fields,help:jira_connector.field_jira_connector_config__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields.selection,name:jira_connector.selection__jira_webhook_log__state__ignored
+#: model_terms:ir.ui.view,arch_db:jira_connector.jira_webhook_log_view_search
+msgid "Ignored"
+msgstr ""
+
+#. module: jira_connector
+#: model_terms:ir.ui.view,arch_db:jira_connector.jira_connector_config_view_form
+msgid ""
+"In Jira, open <b>Settings &gt; System &gt; WebHooks</b> and click <b>Create "
+"a WebHook</b>."
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,field_description:jira_connector.field_jira_connector_config__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: jira_connector
+#. odoo-python
+#: code:addons/jira_connector/models/jira_connector_config.py:0
+#, python-format
+msgid "Issue %s does not belong to project %s."
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,field_description:jira_connector.field_jira_webhook_log__issue_key
+msgid "Issue Key"
+msgstr ""
+
+#. module: jira_connector
+#. odoo-python
+#: code:addons/jira_connector/models/jira_connector_config.py:0
+#, python-format
+msgid "Issue deleted in Jira: task archived."
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.ui.menu,name:jira_connector.menu_jira_root
+#: model_terms:ir.ui.view,arch_db:jira_connector.jira_connector_config_view_form
+#: model_terms:ir.ui.view,arch_db:jira_connector.project_task_view_form_inherit_jira
+msgid "Jira"
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,field_description:jira_connector.field_project_task__jira_assignee
+msgid "Jira Assignee"
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,field_description:jira_connector.field_project_task__jira_config_id
+#: model_terms:ir.ui.view,arch_db:jira_connector.jira_connector_config_view_form
+msgid "Jira Connector"
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model,name:jira_connector.model_jira_connector_config
+msgid "Jira Connector Configuration"
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.actions.act_window,name:jira_connector.action_jira_connector_config
+#: model_terms:ir.ui.view,arch_db:jira_connector.jira_connector_config_view_tree
+msgid "Jira Connectors"
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,field_description:jira_connector.field_project_task__jira_key
+msgid "Jira Key"
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,field_description:jira_connector.field_project_task__jira_url
+msgid "Jira Link"
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,field_description:jira_connector.field_jira_connector_config__jira_project_key
+msgid "Jira Project Key"
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,field_description:jira_connector.field_jira_connector_config__jira_base_url
+msgid "Jira Site URL"
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,field_description:jira_connector.field_jira_stage_mapping__jira_status
+#: model:ir.model.fields,field_description:jira_connector.field_project_task__jira_status
+msgid "Jira Status"
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model,name:jira_connector.model_jira_stage_mapping
+msgid "Jira Status to Odoo Stage Mapping"
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model,name:jira_connector.model_jira_webhook_log
+msgid "Jira Webhook Log"
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.actions.act_window,name:jira_connector.action_jira_webhook_log
+msgid "Jira Webhook Logs"
+msgstr ""
+
+#. module: jira_connector
+#: model_terms:ir.actions.act_window,help:jira_connector.action_jira_connector_config
+msgid ""
+"Jira issues will be created and kept up to date as tasks in an Odoo project."
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,field_description:jira_connector.field_project_task__jira_updated_at
+msgid "Last Jira Update"
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,field_description:jira_connector.field_jira_connector_config__write_uid
+#: model:ir.model.fields,field_description:jira_connector.field_jira_stage_mapping__write_uid
+#: model:ir.model.fields,field_description:jira_connector.field_jira_webhook_log__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,field_description:jira_connector.field_jira_connector_config__write_date
+#: model:ir.model.fields,field_description:jira_connector.field_jira_stage_mapping__write_date
+#: model:ir.model.fields,field_description:jira_connector.field_jira_webhook_log__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,field_description:jira_connector.field_jira_connector_config__log_count
+msgid "Log Count"
+msgstr ""
+
+#. module: jira_connector
+#: model_terms:ir.ui.view,arch_db:jira_connector.jira_connector_config_view_form
+msgid "MAIN"
+msgstr ""
+
+#. module: jira_connector
+#: model_terms:ir.ui.view,arch_db:jira_connector.jira_connector_config_view_form
+msgid ""
+"Map each Jira status to an Odoo stage in the <b>Status Mapping</b> tab."
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,field_description:jira_connector.field_jira_webhook_log__message
+msgid "Message"
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,field_description:jira_connector.field_jira_connector_config__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,field_description:jira_connector.field_jira_connector_config__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,field_description:jira_connector.field_jira_connector_config__name
+msgid "Name"
+msgstr ""
+
+#. module: jira_connector
+#. odoo-python
+#: code:addons/jira_connector/models/jira_connector_config.py:0
+#, python-format
+msgid "No task found for deleted issue %s."
+msgstr ""
+
+#. module: jira_connector
+#: model_terms:ir.actions.act_window,help:jira_connector.action_jira_webhook_log
+msgid "No webhook received yet"
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,field_description:jira_connector.field_jira_connector_config__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,field_description:jira_connector.field_jira_connector_config__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,help:jira_connector.field_jira_connector_config__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,help:jira_connector.field_jira_connector_config__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: jira_connector
+#: model_terms:ir.ui.view,arch_db:jira_connector.jira_connector_config_view_form
+msgid "Odoo"
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,field_description:jira_connector.field_jira_connector_config__project_id
+#: model:ir.model.fields,field_description:jira_connector.field_jira_stage_mapping__project_id
+msgid "Odoo Project"
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,field_description:jira_connector.field_jira_stage_mapping__stage_id
+msgid "Odoo Stage"
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,help:jira_connector.field_jira_connector_config__jira_project_key
+msgid "Only issues of this Jira project (e.g. MAIN) are synchronized."
+msgstr ""
+
+#. module: jira_connector
+#: model_terms:ir.ui.view,arch_db:jira_connector.project_task_view_form_inherit_jira
+msgid "Open in Jira"
+msgstr ""
+
+#. module: jira_connector
+#: model_terms:ir.ui.view,arch_db:jira_connector.jira_connector_config_view_form
+msgid "Optionally restrict with JQL, e.g. <code>project = MAIN</code>."
+msgstr ""
+
+#. module: jira_connector
+#: model_terms:ir.ui.view,arch_db:jira_connector.jira_connector_config_view_form
+msgid "Paste the <b>Webhook URL</b> shown above."
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,field_description:jira_connector.field_jira_webhook_log__payload
+#: model_terms:ir.ui.view,arch_db:jira_connector.jira_webhook_log_view_form
+msgid "Payload"
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,field_description:jira_connector.field_jira_connector_config__rating_ids
+msgid "Ratings"
+msgstr ""
+
+#. module: jira_connector
+#: model_terms:ir.ui.view,arch_db:jira_connector.jira_webhook_log_view_form
+#: model_terms:ir.ui.view,arch_db:jira_connector.jira_webhook_log_view_tree
+msgid "Received"
+msgstr ""
+
+#. module: jira_connector
+#: model_terms:ir.ui.view,arch_db:jira_connector.jira_connector_config_view_form
+msgid "Regenerate Webhook URL"
+msgstr ""
+
+#. module: jira_connector
+#: model_terms:ir.ui.view,arch_db:jira_connector.jira_webhook_log_view_form
+msgid "Result"
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,field_description:jira_connector.field_jira_connector_config__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,help:jira_connector.field_jira_connector_config__webhook_token
+msgid "Secret part of the webhook URL. Regenerate it if the URL leaked."
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,field_description:jira_connector.field_jira_stage_mapping__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: jira_connector
+#: model_terms:ir.ui.view,arch_db:jira_connector.jira_connector_config_view_form
+msgid "Setup in Jira"
+msgstr ""
+
+#. module: jira_connector
+#. odoo-python
+#: code:addons/jira_connector/models/jira_connector_config.py:0
+#, python-format
+msgid "Stale event for %s ignored (older than last sync)."
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,field_description:jira_connector.field_jira_webhook_log__state
+msgid "State"
+msgstr ""
+
+#. module: jira_connector
+#: model_terms:ir.ui.view,arch_db:jira_connector.jira_webhook_log_view_search
+msgid "Status"
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,field_description:jira_connector.field_jira_connector_config__stage_mapping_ids
+#: model_terms:ir.ui.view,arch_db:jira_connector.jira_connector_config_view_form
+msgid "Status Mapping"
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,help:jira_connector.field_jira_stage_mapping__jira_status
+msgid ""
+"Status name as shown in Jira, e.g. 'In Progress'. Matching ignores case."
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields.selection,name:jira_connector.selection__jira_webhook_log__state__success
+msgid "Success"
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,field_description:jira_connector.field_jira_connector_config__sync_user_id
+msgid "Sync User"
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model,name:jira_connector.model_project_task
+#: model:ir.model.fields,field_description:jira_connector.field_jira_webhook_log__task_id
+msgid "Task"
+msgstr ""
+
+#. module: jira_connector
+#. odoo-python
+#: code:addons/jira_connector/models/jira_connector_config.py:0
+#, python-format
+msgid "Task %s archived."
+msgstr ""
+
+#. module: jira_connector
+#. odoo-python
+#: code:addons/jira_connector/models/jira_connector_config.py:0
+#, python-format
+msgid "Task %s created."
+msgstr ""
+
+#. module: jira_connector
+#. odoo-python
+#: code:addons/jira_connector/models/jira_connector_config.py:0
+#, python-format
+msgid "Task %s deleted."
+msgstr ""
+
+#. module: jira_connector
+#. odoo-python
+#: code:addons/jira_connector/models/jira_connector_config.py:0
+#, python-format
+msgid "Task %s updated."
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,field_description:jira_connector.field_jira_connector_config__task_count
+msgid "Task Count"
+msgstr ""
+
+#. module: jira_connector
+#. odoo-python
+#: code:addons/jira_connector/models/jira_connector_config.py:0
+#, python-format
+msgid "Task created from Jira issue <a href='%s' target='_blank'>%s</a>."
+msgstr ""
+
+#. module: jira_connector
+#: model_terms:ir.ui.view,arch_db:jira_connector.jira_connector_config_view_form
+#: model_terms:ir.ui.view,arch_db:jira_connector.jira_connector_config_view_tree
+msgid "Tasks"
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,help:jira_connector.field_jira_connector_config__project_id
+#: model:ir.model.fields,help:jira_connector.field_jira_stage_mapping__project_id
+msgid "Tasks created from Jira issues are placed in this project."
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,help:jira_connector.field_jira_connector_config__customer_field
+msgid ""
+"Technical id of the Jira custom field holding the customer name, e.g. "
+"customfield_10050. Leave empty to ignore customers."
+msgstr ""
+
+#. module: jira_connector
+#. odoo-python
+#: code:addons/jira_connector/models/jira_connector_config.py:0
+#, python-format
+msgid "The Jira site URL must start with http:// or https://"
+msgstr ""
+
+#. module: jira_connector
+#: model_terms:ir.ui.view,arch_db:jira_connector.jira_connector_config_view_form
+msgid ""
+"The current webhook URL will stop working. You will need to paste the new "
+"one in Jira. Continue?"
+msgstr ""
+
+#. module: jira_connector
+#. odoo-python
+#: code:addons/jira_connector/models/jira_connector_config.py:0
+#, python-format
+msgid "The payload does not contain an issue key."
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.constraint,message:jira_connector.constraint_project_task_jira_key_config_uniq
+msgid "This Jira issue is already linked to another task."
+msgstr ""
+
+#. module: jira_connector
+#: model_terms:ir.ui.view,arch_db:jira_connector.jira_connector_config_view_form
+msgid "Tick the events <b>Issue: created, updated, deleted</b>."
+msgstr ""
+
+#. module: jira_connector
+#: model_terms:ir.ui.view,arch_db:jira_connector.jira_webhook_log_view_search
+msgid "Today"
+msgstr ""
+
+#. module: jira_connector
+#: model_terms:ir.ui.view,arch_db:jira_connector.jira_connector_config_view_form
+msgid "Webhook"
+msgstr ""
+
+#. module: jira_connector
+#: model_terms:ir.ui.view,arch_db:jira_connector.jira_webhook_log_view_form
+msgid "Webhook Log"
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,field_description:jira_connector.field_jira_connector_config__log_ids
+#: model:ir.ui.menu,name:jira_connector.menu_jira_webhook_log
+#: model_terms:ir.ui.view,arch_db:jira_connector.jira_connector_config_view_form
+#: model_terms:ir.ui.view,arch_db:jira_connector.jira_webhook_log_view_tree
+msgid "Webhook Logs"
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,field_description:jira_connector.field_jira_connector_config__webhook_token
+msgid "Webhook Token"
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,field_description:jira_connector.field_jira_connector_config__webhook_url
+msgid "Webhook URL"
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.constraint,message:jira_connector.constraint_jira_connector_config_webhook_token_uniq
+msgid "Webhook token must be unique."
+msgstr ""
+
+#. module: jira_connector
+#. odoo-python
+#: code:addons/jira_connector/models/jira_connector_config.py:0
+#, python-format
+msgid "Webhook token regenerated. Update the URL in Jira."
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,field_description:jira_connector.field_jira_connector_config__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,help:jira_connector.field_jira_connector_config__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,help:jira_connector.field_jira_connector_config__archive_on_delete
+msgid ""
+"When an issue is deleted in Jira, archive the task instead of deleting it."
+msgstr ""
+
+#. module: jira_connector
+#: model:ir.model.fields,help:jira_connector.field_jira_connector_config__jira_base_url
+msgid "Your Jira Cloud site, e.g. https://my-company.atlassian.net"
+msgstr ""
+
+#. module: jira_connector
+#: model_terms:ir.ui.view,arch_db:jira_connector.jira_connector_config_view_form
+msgid "customfield_10050"
+msgstr ""
+
+#. module: jira_connector
+#: model_terms:ir.ui.view,arch_db:jira_connector.jira_connector_config_view_form
+msgid "e.g. In Progress"
+msgstr ""
+
+#. module: jira_connector
+#: model_terms:ir.ui.view,arch_db:jira_connector.jira_connector_config_view_form
+msgid "e.g. Maintenance"
+msgstr ""
+
+#. module: jira_connector
+#: model_terms:ir.ui.view,arch_db:jira_connector.jira_connector_config_view_form
+msgid "https://my-company.atlassian.net"
+msgstr ""
