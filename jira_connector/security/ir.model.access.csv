@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_jira_connector_config_manager,jira.connector.config manager,model_jira_connector_config,project.group_project_manager,1,0,0,0
+access_jira_connector_config_admin,jira.connector.config admin,model_jira_connector_config,base.group_system,1,1,1,1
+access_jira_stage_mapping_manager,jira.stage.mapping manager,model_jira_stage_mapping,project.group_project_manager,1,0,0,0
+access_jira_stage_mapping_admin,jira.stage.mapping admin,model_jira_stage_mapping,base.group_system,1,1,1,1
+access_jira_webhook_log_manager,jira.webhook.log manager,model_jira_webhook_log,project.group_project_manager,1,0,0,0
+access_jira_webhook_log_admin,jira.webhook.log admin,model_jira_webhook_log,base.group_system,1,0,0,1
