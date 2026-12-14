@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="project_task_view_form_inherit_jira" model="ir.ui.view">
+        <field name="name">project.task.form.inherit.jira</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Jira" name="jira" invisible="not jira_key">
+                    <group>
+                        <group>
+                            <field name="jira_key"/>
+                            <field name="jira_url" widget="url" text_field="jira_key" string="Open in Jira"/>
+                            <field name="jira_config_id"/>
+                        </group>
+                        <group>
+                            <field name="jira_status"/>
+                            <field name="jira_assignee"/>
+                            <field name="jira_updated_at"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="project_task_view_kanban_inherit_jira" model="ir.ui.view">
+        <field name="name">project.task.kanban.inherit.jira</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//strong[hasclass('o_kanban_record_title')]" position="after">
+                <div class="small text-muted" invisible="not jira_key">
+                    <i class="fa fa-ticket me-1" title="Jira issue"/>
+                    <field name="jira_key"/>
+                    <span invisible="not jira_assignee"> · <field name="jira_assignee"/></span>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="project_task_view_search_inherit_jira" model="ir.ui.view">
+        <field name="name">project.task.search.inherit.jira</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_search_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="jira_key"/>
+                <field name="jira_assignee"/>
+            </xpath>
+            <xpath expr="//filter[1]" position="before">
+                <filter name="from_jira" string="From Jira" domain="[('jira_key', '!=', False)]"/>
+                <separator/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

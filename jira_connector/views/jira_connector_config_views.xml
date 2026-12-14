@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="jira_connector_config_view_tree" model="ir.ui.view">
+        <field name="name">jira.connector.config.tree</field>
+        <field name="model">jira.connector.config</field>
+        <field name="arch" type="xml">
+            <tree string="Jira Connectors">
+                <field name="name"/>
+                <field name="jira_project_key"/>
+                <field name="jira_base_url"/>
+                <field name="project_id"/>
+                <field name="task_count" string="Tasks"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="jira_connector_config_view_form" model="ir.ui.view">
+        <field name="name">jira.connector.config.form</field>
+        <field name="model">jira.connector.config</field>
+        <field name="arch" type="xml">
+            <form string="Jira Connector">
+                <header>
+                    <button name="action_regenerate_token" type="object" string="Regenerate Webhook URL"
+                            groups="base.group_system"
+                            confirm="The current webhook URL will stop working. You will need to paste the new one in Jira. Continue?"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_tasks" type="object" class="oe_stat_button" icon="fa-tasks">
+                            <field name="task_count" widget="statinfo" string="Tasks"/>
+                        </button>
+                        <button name="action_view_logs" type="object" class="oe_stat_button" icon="fa-list-alt">
+                            <field name="log_count" widget="statinfo" string="Webhook Logs"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Maintenance"/></h1>
+                    </div>
+                    <group>
+                        <group string="Jira">
+                            <field name="jira_base_url" placeholder="https://my-company.atlassian.net"/>
+                            <field name="jira_project_key" placeholder="MAIN"/>
+                            <field name="customer_field" placeholder="customfield_10050"/>
+                        </group>
+                        <group string="Odoo">
+                            <field name="project_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="create_missing_customers" invisible="not customer_field"/>
+                            <field name="archive_on_delete"/>
+                            <field name="sync_user_id" widget="many2one_avatar_user"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <group string="Webhook" groups="base.group_system">
+                        <field name="webhook_url" widget="CopyClipboardChar"/>
+                    </group>
+                    <notebook>
+                        <page string="Status Mapping" name="status_mapping">
+                            <field name="stage_mapping_ids">
+                                <tree editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="jira_status" placeholder="e.g. In Progress"/>
+                                    <field name="project_id" column_invisible="1"/>
+                                    <field name="stage_id"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Setup in Jira" name="jira_setup">
+                            <div class="o_row">
+                                <ol>
+                                    <li>In Jira, open <b>Settings &gt; System &gt; WebHooks</b> and click <b>Create a WebHook</b>.</li>
+                                    <li>Paste the <b>Webhook URL</b> shown above.</li>
+                                    <li>Tick the events <b>Issue: created, updated, deleted</b>.</li>
+                                    <li>Optionally restrict with JQL, e.g. <code>project = MAIN</code>.</li>
+                                    <li>Map each Jira status to an Odoo stage in the <b>Status Mapping</b> tab.</li>
+                                </ol>
+                                <p class="text-muted">
+                                    Every call is recorded in <b>Webhook Logs</b>: open them if a task does not appear.
+                                </p>
+                            </div>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="jira_connector_config_view_search" model="ir.ui.view">
+        <field name="name">jira.connector.config.search</field>
+        <field name="model">jira.connector.config</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="jira_project_key"/>
+                <field name="project_id"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_jira_connector_config" model="ir.actions.act_window">
+        <field name="name">Jira Connectors</field>
+        <field name="res_model">jira.connector.config</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Connect a Jira project</p>
+            <p>Jira issues will be created and kept up to date as tasks in an Odoo project.</p>
+        </field>
+    </record>
+</odoo>

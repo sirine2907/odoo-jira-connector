@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="jira_webhook_log_view_tree" model="ir.ui.view">
+        <field name="name">jira.webhook.log.tree</field>
+        <field name="model">jira.webhook.log</field>
+        <field name="arch" type="xml">
+            <tree string="Webhook Logs" create="false" edit="false"
+                  decoration-danger="state == 'error'" decoration-muted="state == 'ignored'">
+                <field name="create_date" string="Received"/>
+                <field name="config_id"/>
+                <field name="event"/>
+                <field name="issue_key"/>
+                <field name="task_id"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'success'" decoration-danger="state == 'error'"/>
+                <field name="message"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="jira_webhook_log_view_form" model="ir.ui.view">
+        <field name="name">jira.webhook.log.form</field>
+        <field name="model">jira.webhook.log</field>
+        <field name="arch" type="xml">
+            <form string="Webhook Log" create="false" edit="false">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="config_id"/>
+                            <field name="event"/>
+                            <field name="issue_key"/>
+                        </group>
+                        <group>
+                            <field name="create_date" string="Received"/>
+                            <field name="state" widget="badge"/>
+                            <field name="task_id"/>
+                        </group>
+                    </group>
+                    <group string="Result">
+                        <field name="message" nolabel="1" colspan="2"/>
+                    </group>
+                    <group string="Payload">
+                        <field name="payload" nolabel="1" colspan="2" widget="CopyClipboardText"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="jira_webhook_log_view_search" model="ir.ui.view">
+        <field name="name">jira.webhook.log.search</field>
+        <field name="model">jira.webhook.log</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="issue_key"/>
+                <field name="config_id"/>
+                <field name="message"/>
+                <filter name="errors" string="Errors" domain="[('state', '=', 'error')]"/>
+                <filter name="ignored" string="Ignored" domain="[('state', '=', 'ignored')]"/>
+                <separator/>
+                <filter name="today" string="Today"
+                        domain="[('create_date', '&gt;=', context_today().strftime('%Y-%m-%d'))]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_event" string="Event" context="{'group_by': 'event'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_jira_webhook_log" model="ir.actions.act_window">
+        <field name="name">Jira Webhook Logs</field>
+        <field name="res_model">jira.webhook.log</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">No webhook received yet</p>
+            <p>Each call from Jira is recorded here with its payload and result.</p>
+        </field>
+    </record>
+</odoo>

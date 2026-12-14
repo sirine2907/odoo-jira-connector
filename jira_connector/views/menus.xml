@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_jira_root"
+              name="Jira"
+              parent="project.menu_project_config"
+              sequence="90"
+              groups="project.group_project_manager"/>
+
+    <menuitem id="menu_jira_connector_config"
+              name="Connectors"
+              parent="menu_jira_root"
+              action="action_jira_connector_config"
+              sequence="10"/>
+
+    <menuitem id="menu_jira_webhook_log"
+              name="Webhook Logs"
+              parent="menu_jira_root"
+              action="action_jira_webhook_log"
+              sequence="20"/>
+</odoo>
