@@ -1,0 +1,46 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ruff
+      - run: ruff check .
+
+  odoo-tests:
+    runs-on: ubuntu-latest
+    container:
+      image: odoo:17.0
+      options: --user root
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_USER: odoo
+          POSTGRES_PASSWORD: odoo
+          POSTGRES_DB: postgres
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install module and run tests
+        run: |
+          odoo --db_host=postgres --db_user=odoo --db_password=odoo \
+               --addons-path=/usr/lib/python3/dist-packages/odoo/addons,$GITHUB_WORKSPACE \
+               -d test_db -i jira_connector \
+               --test-enable --test-tags=/jira_connector \
+               --stop-after-init --log-level=test 2>&1 | tee odoo.log
+          if grep -E " (ERROR|CRITICAL) " odoo.log; then exit 1; fi
+          grep -E "0 failed, 0 error" odoo.log
